@@ -9,6 +9,7 @@ ENV JWT_SECRET="mySecretKey"
 ENV PORT=3000
 EXPOSE 3000
 RUN addgroup app && adduser -S -G app app
+RUN mkdir -p logs && chown -R app:app logs
 USER app
 # Run time instruction (default command)
 CMD ["npm", "start"]
