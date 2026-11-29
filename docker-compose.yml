@@ -2,6 +2,7 @@ name: movienest-api
 
 services:
   backend:
+    restart: always
     build:
       context: .
       dockerfile: Dockerfile
@@ -13,7 +14,10 @@ services:
       - JWT_SECRET=mySecretKey
     volumes:
       - .:/app
+    depends_on:
+      - database
   database:
+    restart: always
     image: mongo:8.3.17-noble
     ports:
       - "27017:27017"
