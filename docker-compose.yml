@@ -16,6 +16,17 @@ services:
       - .:/app
     depends_on:
       - database
+  backend-test:
+    image: movienest-api-backend
+    environment:
+      - PORT=3000
+      - DB_URI=mongodb://database/movienest-api-tests
+      - JWT_SECRET=mySecretKey
+    volumes:
+      - .:/app
+    depends_on:
+      - database
+    command: ["npm", "test"]
   database:
     restart: always
     image: mongo:8.3.17-noble
