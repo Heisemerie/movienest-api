@@ -11,6 +11,8 @@ services:
       - PORT=3000
       - DB_URI=mongodb://database/movienest-api
       - JWT_SECRET=mySecretKey
+    volumes:
+      - .:/app
   database:
     image: mongo:8.3.17-noble
     ports:
