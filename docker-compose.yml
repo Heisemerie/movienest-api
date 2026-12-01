@@ -14,6 +14,7 @@ services:
       - JWT_SECRET=mySecretKey
     volumes:
       - .:/app
+        - /app/node_modules
     depends_on:
       - database
   backend-test:
@@ -24,6 +25,7 @@ services:
       - JWT_SECRET=mySecretKey
     volumes:
       - .:/app
+        - /app/node_modules
     depends_on:
       - database
     command: ["npm", "test"]
